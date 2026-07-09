@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+HASH="$(cat /home/YOUR_USER/mcp-oauth-proxy/hash.txt)"
+exec /home/YOUR_USER/mcp-oauth-proxy/mcp-auth-proxy \
+  --external-url https://YOUR_HOST \
+  --tls-host YOUR_HOST \
+  --tls-accept-tos \
+  --password-hash "$HASH" \
+  --data-path /home/YOUR_USER/mcp-oauth-proxy/data \
+  http://127.0.0.1:8765

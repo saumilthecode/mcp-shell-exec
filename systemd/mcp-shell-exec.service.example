@@ -1,0 +1,20 @@
+[Unit]
+Description=MCP shell-exec server (streamable-http, 127.0.0.1:8765)
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=20
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/mcp-shell-exec
+ExecStart=/home/YOUR_USER/mcp-shell-exec/.venv/bin/python /home/YOUR_USER/mcp-shell-exec/server.py
+Restart=always
+RestartSec=2
+TimeoutStopSec=10
+UMask=0077
+LimitNOFILE=65536
+SyslogIdentifier=mcp-shell-exec
+
+[Install]
+WantedBy=multi-user.target
