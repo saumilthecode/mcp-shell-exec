@@ -1,0 +1,10 @@
+# Allow the distro Bubblewrap binary to create the user namespace that it
+# immediately uses to remove host access from sandboxed commands.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+
+  include if exists <local/usr.bin.bwrap>
+}

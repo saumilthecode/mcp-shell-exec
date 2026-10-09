@@ -1,0 +1,43 @@
+# Defense in depth for the command after Bubblewrap has built its namespaces.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile mcp-shell-command flags=(attach_disconnected) {
+  file,
+  signal,
+  unix,
+  mqueue,
+
+  deny capability,
+  deny mount,
+  deny network,
+  deny ptrace,
+
+  deny /home/saumil/.ssh/** r,
+  deny /home/saumil/.gnupg/** r,
+  deny /home/saumil/.aws/** r,
+  deny /home/saumil/.azure/** r,
+  deny /home/saumil/.kube/** r,
+  deny /home/saumil/.docker/** r,
+  deny /home/saumil/.password-store/** r,
+  deny /home/saumil/.config/gh/** r,
+  deny /home/saumil/.config/gcloud/** r,
+  deny /home/saumil/.config/op/** r,
+  deny /home/saumil/.codex/auth.json r,
+  deny /home/saumil/mcp-oauth-proxy/hash.txt r,
+  deny /home/saumil/**/.env r,
+  deny /home/saumil/**/.env.* r,
+  deny /home/saumil/**/.netrc r,
+  deny /home/saumil/**/credentials r,
+  deny /home/saumil/**/credentials.json r,
+  deny /home/saumil/**/id_dsa r,
+  deny /home/saumil/**/id_ecdsa r,
+  deny /home/saumil/**/id_ed25519 r,
+  deny /home/saumil/**/id_rsa r,
+  deny /home/saumil/**/*.key r,
+  deny /home/saumil/**/*.p12 r,
+  deny /home/saumil/**/*.pfx r,
+  deny /home/saumil/**/*.pem r,
+
+  include if exists <local/mcp-shell-command>
+}

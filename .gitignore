@@ -4,3 +4,10 @@ __pycache__/
 audit.log
 data/
 *.log
+.env
+.env.*
+*.pem
+*.key
+password.txt
+hash.txt
+proxy/run.sh
